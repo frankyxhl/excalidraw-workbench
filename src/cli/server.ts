@@ -17,6 +17,7 @@ interface ParsedArgs {
   host: string;
   scenePath: string;
   workbenchDistDir: string | undefined;
+  allowRemote: boolean;
 }
 
 const DEFAULT_PORT = 3131;
@@ -83,7 +84,7 @@ function parseArgs(argv: string[]): ParsedArgs {
     }
   }
 
-  return { port, host, scenePath: resolve(scenePath), workbenchDistDir };
+  return { port, host, scenePath: resolve(scenePath), workbenchDistDir, allowRemote: process.env.EXCALIDRAW_ALLOW_REMOTE === '1' };
 }
 
 function bail(code: number, msg: string): never {
@@ -103,6 +104,12 @@ function autoDistDir(): string | undefined {
 
 async function main(): Promise<void> {
   const args = parseArgs(process.argv.slice(2));
+
+  // Fix #5: Security notice for remote binding (PRD §11.2.3)
+  if (args.allowRemote && args.host !== '127.0.0.1' && args.host !== 'localhost') {
+    process.stderr.write(`WARNING: binding to non-loopback host ${args.host} — UI is reachable from the network\n`);
+  }
+
   const dist = args.workbenchDistDir ?? autoDistDir();
   const app = createApp({
     scenePath: args.scenePath,

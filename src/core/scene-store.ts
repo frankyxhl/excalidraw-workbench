@@ -133,7 +133,14 @@ export function createSceneStore(options: SceneStoreOptions): SceneStore {
     async read(path: string): Promise<ReadResult | null> {
       if (!existsSync(path)) return null;
       const body = readFileSync(path, 'utf8');
-      const scene = JSON.parse(body) as ExcalidrawFile;
+      // Fix #6: Catch JSON parse errors for corrupt scene files
+      let scene: ExcalidrawFile;
+      try {
+        scene = JSON.parse(body) as ExcalidrawFile;
+      } catch {
+        process.stderr.write(`warning: scene file corrupt at ${path}; treating as empty\n`);
+        return null;
+      }
       return { scene, etag: computeETag(body) };
     },
 

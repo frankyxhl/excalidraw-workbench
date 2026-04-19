@@ -1,0 +1,45 @@
+{
+  "name": "excalidraw-local-skill",
+  "version": "0.1.0",
+  "description": "Local Excalidraw Skill for GitHub Copilot CLI — natural-language driven diagram authoring with a local-only browser UI. No MCP, no cloud.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0 <23.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && npm run build:ui",
+    "build:scripts": "tsc -p tsconfig.json",
+    "build:ui": "vite build --config workbench/vite.config.ts",
+    "dev:ui": "vite --config workbench/vite.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:bats": "bats test/scripts.bats",
+    "test:all": "npm run test && npm run test:bats",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "bash scripts/start.sh",
+    "stop": "bash scripts/stop.sh",
+    "status": "bash scripts/status.sh",
+    "clear": "bash scripts/clear.sh"
+  },
+  "dependencies": {
+    "@dagrejs/dagre": "3.0.0",
+    "@excalidraw/excalidraw": "0.18.0",
+    "express": "5.2.1",
+    "react": "19.2.5",
+    "react-dom": "19.2.5"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/supertest": "7.2.0",
+    "@vitejs/plugin-react": "6.0.1",
+    "happy-dom": "20.9.0",
+    "supertest": "7.2.2",
+    "typescript": "6.0.3",
+    "vite": "8.0.8",
+    "vitest": "4.1.4"
+  }
+}

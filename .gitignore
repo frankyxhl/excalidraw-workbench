@@ -1,0 +1,27 @@
+# --- Existing ---
+.omx/
+
+# --- Node / build ---
+node_modules/
+dist/
+*.log
+.DS_Store
+
+# --- Excalidraw workbench runtime artifacts (PRD §26) ---
+.excalidraw-workbench/server.pid
+.excalidraw-workbench/server.log
+.excalidraw-workbench/backups/
+.excalidraw-workbench/exports/
+
+# --- Optionally ignore work-in-progress scenes / specs ---
+# Uncomment if your team does not want to commit working files:
+# .excalidraw-workbench/current.excalidraw
+# .excalidraw-workbench/specs/
+
+# --- Vite ---
+.vite/
+workbench/dist/
+
+# --- Test / coverage ---
+coverage/
+*.tsbuildinfo

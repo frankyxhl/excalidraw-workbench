@@ -9,6 +9,7 @@
 
 | ACID | Type | Title |
 |------|------|-------|
+| 1200 | REF | Session Retrospective 2026 04 19 MVP Kickoff |
 | 2000 | REF | Discussion Tracker 2026 04 19 |
 | 2100 | REF | PRD Addendum MVP Scope Override |
 

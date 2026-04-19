@@ -74,6 +74,9 @@ Today's session discussion tracker per COR-1201. Records all D-items raised betw
 | 2026-04-19 P3.3 dispatch | P3 review | trinity-codex (Lead) | 2 | Re-review focused on round-1 findings — **Returned: 9.25/10 PASS** |
 | 2026-04-19 P3.3 dispatch | P3 review | trinity-gemini | 2 | Re-review focused on round-1 findings — **Returned: 9.32/10 PASS** |
 | 2026-04-19 P3.4 gate | P3 synthesis | claude (Leader) | 2 | **PASS** — both reviewers ≥ 9.0. Proceeding to P4 acceptance. |
+| 2026-04-19 P4 acceptance | P4 | claude (Leader) | — | TC-002..TC-008 all PASS end-to-end (incl. live D15 verification: render-spec → "(via UI API)") |
+| 2026-04-19 P5 docs | P5 | claude (Leader) | — | README.md (10-min onboarding), SKILL.md verified (10/10 sections), EXC-1200 retrospective written |
+| 2026-04-19 SESSION END | — | claude (Leader) | — | **MVP shipped.** All D1-D20 resolved. v1.1 backlog in EXC-1200. |
 
 ---
 

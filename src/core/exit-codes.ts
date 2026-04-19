@@ -1,0 +1,22 @@
+// Exit code constants per PRD §14.2 + D20.
+// All Node CLIs MUST use these.
+
+export const EXIT_SUCCESS = 0;
+export const EXIT_GENERIC_ERROR = 1;
+export const EXIT_ARG_ERROR = 2;
+export const EXIT_FILE_NOT_FOUND = 3;
+export const EXIT_JSON_PARSE_ERROR = 4;
+export const EXIT_SCHEMA_ERROR = 5;
+export const EXIT_SERVICE_START_FAILURE = 6;
+export const EXIT_PORT_CONFLICT = 7;
+
+export const ExitCodes = {
+  SUCCESS: EXIT_SUCCESS,
+  GENERIC: EXIT_GENERIC_ERROR,
+  ARG: EXIT_ARG_ERROR,
+  FILE_NOT_FOUND: EXIT_FILE_NOT_FOUND,
+  JSON_PARSE: EXIT_JSON_PARSE_ERROR,
+  SCHEMA: EXIT_SCHEMA_ERROR,
+  SERVICE_START: EXIT_SERVICE_START_FAILURE,
+  PORT_CONFLICT: EXIT_PORT_CONFLICT,
+} as const;

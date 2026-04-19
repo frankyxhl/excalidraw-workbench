@@ -1,0 +1,23 @@
+{
+  "title": "Reference Architecture",
+  "direction": "LR",
+  "nodes": [
+    { "id": "frontend",   "label": "React Frontend",  "type": "rectangle" },
+    { "id": "gateway",    "label": "API Gateway",     "type": "rectangle" },
+    { "id": "auth",       "label": "Auth Service",    "type": "rectangle" },
+    { "id": "users",      "label": "User Service",    "type": "rectangle" },
+    { "id": "worker",     "label": "Async Worker",    "type": "rectangle" },
+    { "id": "postgres",   "label": "PostgreSQL",      "type": "ellipse"   },
+    { "id": "redis",      "label": "Redis",           "type": "ellipse"   }
+  ],
+  "edges": [
+    { "from": "frontend", "to": "gateway",  "label": "HTTPS" },
+    { "from": "gateway",  "to": "auth",     "label": "auth" },
+    { "from": "gateway",  "to": "users",    "label": "user data" },
+    { "from": "gateway",  "to": "worker",   "label": "enqueue" },
+    { "from": "auth",     "to": "postgres", "label": "read/write" },
+    { "from": "users",    "to": "postgres", "label": "read/write" },
+    { "from": "users",    "to": "redis",    "label": "cache" },
+    { "from": "worker",   "to": "postgres", "label": "read/write" }
+  ]
+}

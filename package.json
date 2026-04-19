@@ -8,8 +8,8 @@
     "node": ">=22.0.0 <23.0.0"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json && npm run build:ui",
-    "build:scripts": "tsc -p tsconfig.json",
+    "build": "npm run build:scripts && npm run build:ui",
+    "build:scripts": "tsc -p tsconfig.json && node scripts/rename-dist-to-mjs.mjs",
     "build:ui": "vite build --config workbench/vite.config.ts",
     "dev:ui": "vite --config workbench/vite.config.ts",
     "test": "vitest run",

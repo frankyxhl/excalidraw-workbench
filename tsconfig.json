@@ -19,10 +19,7 @@
     "resolveJsonModule": true,
     "verbatimModuleSyntax": false,
     "isolatedModules": true,
-    "allowSyntheticDefaultImports": true,
-    "outExtension": {
-      ".ts": ".mjs"
-    }
+    "allowSyntheticDefaultImports": true
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist", "test", "workbench", ".excalidraw-workbench"]

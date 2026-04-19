@@ -1,0 +1,22 @@
+{
+  "title": "Login Flow",
+  "direction": "LR",
+  "nodes": [
+    { "id": "user",      "label": "User",            "type": "rectangle" },
+    { "id": "frontend",  "label": "Frontend",        "type": "rectangle" },
+    { "id": "validate",  "label": "Validate Form",   "type": "diamond"   },
+    { "id": "api",       "label": "API",             "type": "rectangle" },
+    { "id": "auth",      "label": "Auth Service",    "type": "rectangle" },
+    { "id": "token",     "label": "Issue Token",     "type": "ellipse"   },
+    { "id": "dashboard", "label": "Dashboard",       "type": "rectangle" }
+  ],
+  "edges": [
+    { "from": "user",      "to": "frontend",  "label": "submit credentials" },
+    { "from": "frontend",  "to": "validate",  "label": "form data" },
+    { "from": "validate",  "to": "api",       "label": "valid" },
+    { "from": "api",       "to": "auth",      "label": "POST /login" },
+    { "from": "auth",      "to": "token",     "label": "create" },
+    { "from": "token",     "to": "frontend",  "label": "JWT" },
+    { "from": "frontend",  "to": "dashboard", "label": "redirect" }
+  ]
+}

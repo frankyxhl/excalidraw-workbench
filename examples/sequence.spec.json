@@ -1,0 +1,18 @@
+{
+  "title": "Simple Sequence (TB)",
+  "direction": "TB",
+  "nodes": [
+    { "id": "client",  "label": "Client",          "type": "rectangle" },
+    { "id": "send",    "label": "Send Request",    "type": "rectangle" },
+    { "id": "server",  "label": "Server",          "type": "rectangle" },
+    { "id": "process", "label": "Process",         "type": "diamond"   },
+    { "id": "respond", "label": "Send Response",   "type": "rectangle" }
+  ],
+  "edges": [
+    { "from": "client",  "to": "send",    "label": "1" },
+    { "from": "send",    "to": "server",  "label": "2" },
+    { "from": "server",  "to": "process", "label": "3" },
+    { "from": "process", "to": "respond", "label": "4" },
+    { "from": "respond", "to": "client",  "label": "5" }
+  ]
+}

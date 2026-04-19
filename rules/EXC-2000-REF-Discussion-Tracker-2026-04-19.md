@@ -66,7 +66,10 @@ Today's session discussion tracker per COR-1201. Records all D-items raised betw
 
 | Time | Phase | Subagent | Round | Notes |
 |------|-------|----------|-------|-------|
-| 2026-04-19 P2.1 dispatch | P2 GREEN | trinity-glm | 1 | Implement src/, workbench/, scripts/, examples/, SKILL.md to satisfy all RED tests |
+| 2026-04-19 P2.1 dispatch | P2 GREEN | trinity-glm | 1 | Implement src/, workbench/, scripts/, examples/, SKILL.md to satisfy all RED tests — returned: 47 vitest + 7 bats GREEN |
+| 2026-04-19 P3.1 dispatch | P3 review | trinity-codex (Lead) | 1 | Code review — architecture / TS / tests / API arbitration / Excalidraw schema. **Returned: 8.3/10 FIX** (3 blocking: D15 API bypass, upsert overwrites user positions, boundElements missing arrows) |
+| 2026-04-19 P3.1 dispatch | P3 review | trinity-gemini | 1 | Code review — PRD §11 security / §17 acceptance / §14.2 exit codes / §21 backup / no MCP. **Returned: 9.0/10 borderline PASS** (1 blocking: same as codex's D15 finding) |
+| 2026-04-19 P3.2 gate | P3 synthesis | claude (Leader) | 1 | **FIX** — both reviewers agree on D15 blocker; codex catches 2 more. Round 2 dispatched. |
 
 ---
 
